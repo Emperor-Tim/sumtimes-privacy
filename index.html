@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumtimes · Cross Maths Puzzles</title>
 <meta name="description" content="Sumtimes is a cross-maths crossword for iPhone and iPad: fill the board so every sum adds up, with new daily puzzles for everyone.">
+<link rel="alternate" hreflang="en" href="https://emperor-tim.github.io/sumtimes-privacy/">
+<link rel="alternate" hreflang="de" href="https://emperor-tim.github.io/sumtimes-privacy/de/">
+<link rel="alternate" hreflang="fr" href="https://emperor-tim.github.io/sumtimes-privacy/fr/">
+<link rel="alternate" hreflang="es" href="https://emperor-tim.github.io/sumtimes-privacy/es/">
+<link rel="alternate" hreflang="it" href="https://emperor-tim.github.io/sumtimes-privacy/it/">
+<link rel="alternate" hreflang="pt-BR" href="https://emperor-tim.github.io/sumtimes-privacy/pt-br/">
+<script>
+  (function () {
+    try {
+      if (/[?&]lang=en\b/.test(location.search)) sessionStorage.setItem("lang", "en");
+      if (sessionStorage.getItem("lang") === "en") return;
+    } catch (e) {
+      if (/[?&]lang=en\b/.test(location.search)) return;
+    }
+    var folders = { de: "de", fr: "fr", es: "es", it: "it", pt: "pt-br" };
+    var languages = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < languages.length; i++) {
+      var base = String(languages[i]).toLowerCase().split("-")[0];
+      if (base === "en") return;
+      if (folders[base]) {
+        var page = location.pathname.split("/").pop() || "index.html";
+        location.replace(folders[base] + "/" + page);
+        return;
+      }
+    }
+  })();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,6 +51,9 @@
 </article>
 </main>
 
-<footer>© 2026 Timothy Mironenko</footer>
+<footer>
+  <p class="languages"><span aria-current="true">English</span> · <a href="de/" hreflang="de" lang="de">Deutsch</a> · <a href="fr/" hreflang="fr" lang="fr">Français</a> · <a href="es/" hreflang="es" lang="es">Español</a> · <a href="it/" hreflang="it" lang="it">Italiano</a> · <a href="pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></p>
+  <p>© 2026 Timothy Mironenko</p>
+</footer>
 </body>
 </html>

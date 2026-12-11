@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy · Sumtimes</title>
 <meta name="description" content="What the Sumtimes puzzle game keeps, what it sends and to whom.">
+<link rel="alternate" hreflang="en" href="https://emperor-tim.github.io/sumtimes-privacy/privacy.html">
+<link rel="alternate" hreflang="de" href="https://emperor-tim.github.io/sumtimes-privacy/de/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://emperor-tim.github.io/sumtimes-privacy/fr/privacy.html">
+<link rel="alternate" hreflang="es" href="https://emperor-tim.github.io/sumtimes-privacy/es/privacy.html">
+<link rel="alternate" hreflang="it" href="https://emperor-tim.github.io/sumtimes-privacy/it/privacy.html">
+<link rel="alternate" hreflang="pt-BR" href="https://emperor-tim.github.io/sumtimes-privacy/pt-br/privacy.html">
+<script>
+  (function () {
+    try {
+      if (/[?&]lang=en\b/.test(location.search)) sessionStorage.setItem("lang", "en");
+      if (sessionStorage.getItem("lang") === "en") return;
+    } catch (e) {
+      if (/[?&]lang=en\b/.test(location.search)) return;
+    }
+    var folders = { de: "de", fr: "fr", es: "es", it: "it", pt: "pt-br" };
+    var languages = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < languages.length; i++) {
+      var base = String(languages[i]).toLowerCase().split("-")[0];
+      if (base === "en") return;
+      if (folders[base]) {
+        var page = location.pathname.split("/").pop() || "index.html";
+        location.replace(folders[base] + "/" + page);
+        return;
+      }
+    }
+  })();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -95,6 +122,9 @@
 </article>
 </main>
 
-<footer>© 2026 Timothy Mironenko</footer>
+<footer>
+  <p class="languages"><span aria-current="true">English</span> · <a href="de/privacy.html" hreflang="de" lang="de">Deutsch</a> · <a href="fr/privacy.html" hreflang="fr" lang="fr">Français</a> · <a href="es/privacy.html" hreflang="es" lang="es">Español</a> · <a href="it/privacy.html" hreflang="it" lang="it">Italiano</a> · <a href="pt-br/privacy.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></p>
+  <p>© 2026 Timothy Mironenko</p>
+</footer>
 </body>
 </html>

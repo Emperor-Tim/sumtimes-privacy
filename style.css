@@ -83,3 +83,7 @@ footer { padding-bottom: 40px; color: var(--subtext); font-size: 14px; }
   .sheet { padding: 4px 18px 18px; }
   h1 { font-size: 28px; }
 }
+
+.languages { line-height: 1.9; }
+.languages a { color: var(--subtext); }
+.languages [aria-current] { color: var(--text); font-weight: 800; }
